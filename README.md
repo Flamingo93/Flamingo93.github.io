@@ -20,4 +20,10 @@ npm run dev
 
 ## 部署说明
 
-首次推送升级后的代码后，请前往 GitHub 仓库的 **Settings → Pages → Build and deployment → Source**，将部署源切换为 **GitHub Actions**。
+项目通过 `gh-pages` 分支发布至 GitHub Pages，修改内容后执行一键发布即可：
+
+```bash
+npm run deploy
+```
+
+（会先执行 `astro build`，再把带 `.nojekyll` 的 `dist/` 产物推送至 `gh-pages` 分支。）
