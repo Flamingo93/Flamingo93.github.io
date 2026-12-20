@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateStr = post.data.date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header class="post-header">
+      <div class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{dateStr}</time>
+        <span>·</span>
+        <span>{post.data.author}</span>
+      </div>
+      <h1 class="page-title">{post.data.title}</h1>
+      {post.data.tags.length > 0 && (
+        <div class="tag-row">
+          {post.data.tags.map((tag) => (
+            <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag">
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+      {post.data.cover && (
+        <img src={post.data.cover} alt={post.data.title} class="post-cover" />
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="post-footer">
+      <a href="/posts/" class="back-link">← 返回文章列表</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-header {
+    margin-bottom: 36px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--ink-subtle);
+    margin-bottom: 10px;
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .post-cover {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-top: 24px;
+    border: 1px solid var(--border);
+  }
+
+  .post-footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .back-link {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .back-link:hover {
+    color: var(--accent-deep);
+  }
+</style>

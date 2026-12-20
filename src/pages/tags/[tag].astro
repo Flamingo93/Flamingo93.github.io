@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const allTags = [...new Set(posts.flatMap((p) => p.data.tags))];
+
+  return allTags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`}>
+  <h1 class="page-title">#{tag}</h1>
+  <p class="page-subtitle">共 {posts.length} 篇相关文章。</p>
+
+  <ul class="tag-post-list">
+    {posts.map((post) => (
+      <li>
+        <a href={`/posts/${post.id}/`} class="tag-post-item">
+          <span>{post.data.title}</span>
+          <time datetime={post.data.date.toISOString()}>
+            {post.data.date.toLocaleDateString('zh-CN')}
+          </time>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="back-wrap">
+    <a href="/tags/">← 查看全部标签</a>
+  </p>
+</BaseLayout>
+
+<style>
+  .tag-post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+  }
+
+  .tag-post-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag-post-item:hover {
+    color: var(--accent-deep);
+  }
+
+  .tag-post-item time {
+    font-size: 0.85rem;
+    color: var(--ink-subtle);
+    font-family: var(--font-mono);
+  }
+
+  .back-wrap a {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+</style>
