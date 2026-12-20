@@ -1,0 +1,246 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+}
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="hero-top">
+      <img src={siteConfig.avatar} alt={siteConfig.author} class="hero-avatar" />
+      <div>
+        <h1 class="hero-title">{siteConfig.author}</h1>
+        <p class="hero-tagline">{siteConfig.tagline}</p>
+      </div>
+    </div>
+    <p class="hero-desc">
+      专注大模型数据方向，相信高知识密度环境与长期决策的复利。这里记录我的技术思考、生活随笔与年度复盘。
+    </p>
+  </section>
+
+  <a href="/2026/" class="wrapped-banner">
+    <div class="wrapped-banner-badge">YEAR IN REVIEW · 2026</div>
+    <div class="wrapped-banner-content">
+      <div>
+        <h2>我的 2026 年度总结</h2>
+        <p>年度关键词、生活变化、书影音、好物工具、旅行足迹与高光碎片。</p>
+      </div>
+      <span class="wrapped-banner-cta">进入浏览 →</span>
+    </div>
+  </a>
+
+  <section class="posts-section">
+    <div class="section-head">
+      <h2>最近文章</h2>
+      <a href="/posts/" class="section-more">查看全部 →</a>
+    </div>
+
+    <div class="post-list">
+      {posts.map((post) => (
+        <article class="post-card">
+          <a href={`/posts/${post.id}/`} class="post-card-link">
+            <div class="post-meta">
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <div class="post-tags">
+                {post.data.tags.map((tag) => (
+                  <span class="mini-tag">#{tag}</span>
+                ))}
+              </div>
+            </div>
+            <h3>{post.data.title}</h3>
+            {post.data.description && <p>{post.data.description}</p>}
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    margin-bottom: 36px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+
+  .hero-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    box-shadow: 0 6px 20px rgba(28, 25, 23, 0.08);
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .hero-tagline {
+    margin: 4px 0 0;
+    color: var(--ink-subtle);
+    font-size: 0.96rem;
+    font-style: italic;
+  }
+
+  .hero-desc {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 1.03rem;
+    max-width: 620px;
+  }
+
+  .wrapped-banner {
+    display: block;
+    margin: 0 0 52px;
+    padding: 26px 28px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #fff4ef 0%, #fde8e1 55%, #f9efe6 100%);
+    border: 1px solid rgba(217, 93, 67, 0.25);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .wrapped-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(217, 93, 67, 0.12);
+  }
+
+  .wrapped-banner-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-deep);
+    background: rgba(255, 255, 255, 0.78);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .wrapped-banner-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .wrapped-banner h2 {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .wrapped-banner p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+  }
+
+  .wrapped-banner-cta {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--accent-deep);
+    white-space: nowrap;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    margin: 0;
+  }
+
+  .section-more {
+    font-size: 0.9rem;
+    color: var(--ink-subtle);
+  }
+
+  .section-more:hover {
+    color: var(--accent-deep);
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .post-card:hover {
+    border-color: rgba(217, 93, 67, 0.45);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+  }
+
+  .post-card-link {
+    display: block;
+    padding: 22px 24px;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: var(--ink-subtle);
+    margin-bottom: 8px;
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mini-tag {
+    color: var(--ink-subtle);
+  }
+
+  .post-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .post-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+</style>

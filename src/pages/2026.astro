@@ -1,0 +1,1012 @@
+---
+import { wrapped2026 } from '../data/wrapped2026';
+import { siteConfig } from '../data/site';
+
+const chapters = [
+  { id: 'word', icon: '✦', label: '年度关键词' },
+  { id: 'life', icon: '🌱', label: '生活变化' },
+  { id: 'content', icon: '🎧', label: '书影音' },
+  { id: 'products', icon: '⚡', label: '好物工具' },
+  { id: 'places', icon: '🧭', label: '去过的地方' },
+  { id: 'food', icon: '🥩', label: '美食饮品' },
+  { id: 'highlights', icon: '🎞️', label: '高光碎片' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={`${wrapped2026.ownerName}的 ${wrapped2026.year} 年度总结`} />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{wrapped2026.ownerName} · {wrapped2026.heroTitle}</title>
+  </head>
+  <body>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <div class="top-bar">
+      <a href="/" class="back-pill">← 返回 {siteConfig.title}</a>
+      {wrapped2026.isDraft && <span class="draft-badge">共创草稿版</span>}
+    </div>
+
+    <header class="hero">
+      <div class="hero-card">
+        <div class="hero-charms" aria-hidden="true">
+          <span class="charm">🦩</span>
+          <span class="charm">💍</span>
+          <span class="charm">🏀</span>
+          <span class="charm">🎧</span>
+        </div>
+        <img src={siteConfig.avatar} alt={wrapped2026.ownerName} class="hero-avatar" />
+        <p class="hero-kicker">{wrapped2026.ownerName} · YEAR IN REVIEW</p>
+        <h1 class="hero-title">{wrapped2026.heroTitle}</h1>
+        <p class="hero-sub">{wrapped2026.heroSubtitle}</p>
+      </div>
+    </header>
+
+    <nav class="chapter-nav" aria-label="章节导航">
+      <div class="chapter-nav-inner">
+        {chapters.map((ch) => (
+          <a href={`#${ch.id}`} class="chapter-pill" data-chapter={ch.id}>
+            <span class="ch-icon">{ch.icon}</span>
+            <span>{ch.label}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <main class="wrapped-main">
+      <!-- 1. Word of the year -->
+      <section id="word" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-num">01</span>
+          <div>
+            <p class="chapter-en">WORD OF THE YEAR</p>
+            <h2>年度关键词</h2>
+          </div>
+        </div>
+
+        <div class="word-card">
+          <div class="word-display">{wrapped2026.wordOfYear.word}</div>
+          <p class="word-sub">{wrapped2026.wordOfYear.subtitle}</p>
+          <div class="word-body">
+            {wrapped2026.wordOfYear.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+          {wrapped2026.wordOfYear.photos.length > 0 && (
+            <div class="photo-grid">
+              {wrapped2026.wordOfYear.photos.map((photo) => (
+                <figure class="polaroid">
+                  <img src={photo.src} alt={photo.caption} loading="lazy" />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <!-- 2. Life changes -->
+      <section id="life" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-num">02</span>
+          <div>
+            <p class="chapter-en">LIFE CHANGES</p>
+            <h2>生活与成长</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          {wrapped2026.lifeChanges.map((item) =>
+            item.photo ? (
+              <article class="bento-card bento-featured">
+                <div class="featured-text">
+                  <div class="bento-top">
+                    <span class="bento-icon">{item.icon}</span>
+                    <span class="bento-label">{item.label}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  {item.stats && item.stats.length > 0 && (
+                    <div class="stat-pills">
+                      {item.stats.map((s) => (
+                        <span class="stat-pill">{s}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <figure class="featured-media">
+                  <img src={item.photo} alt={item.photoCaption ?? item.title} loading="lazy" />
+                  {item.photoCaption && <figcaption>{item.photoCaption}</figcaption>}
+                </figure>
+              </article>
+            ) : (
+              <article class="bento-card">
+                <div class="bento-top">
+                  <span class="bento-icon">{item.icon}</span>
+                  <span class="bento-label">{item.label}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            )
+          )}
+        </div>
+      </section>
+
+      <!-- 3. Books & Content -->
+      <section id="content" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-num">03</span>
+          <div>
+            <p class="chapter-en">BOOKS &amp; CONTENT</p>
+            <h2>书影音与输入</h2>
+          </div>
+        </div>
+
+        <div class="list-stack">
+          {wrapped2026.booksAndContent.map((item) => (
+            <article class={`pick-card ${item.cover ? 'pick-with-cover' : ''}`}>
+              {item.cover && (
+                <div class="pick-cover-wrap">
+                  <img src={item.cover} alt={item.title} class="pick-cover" loading="lazy" />
+                </div>
+              )}
+              <div class="pick-body">
+                <div class="pick-meta">
+                  <span class="pick-badge">{item.category}</span>
+                  {item.creator && <span class="pick-creator">{item.creator}</span>}
+                </div>
+                <h3>
+                  {item.link ? (
+                    <a href={item.link} target="_blank" rel="noreferrer">{item.title} ↗</a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
+                <p>{item.note}</p>
+                {item.quote && <blockquote class="pick-quote">{item.quote}</blockquote>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 4. Products & Tools -->
+      <section id="products" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-num">04</span>
+          <div>
+            <p class="chapter-en">PRODUCTS &amp; TOOLS</p>
+            <h2>年度好物与工具</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          {wrapped2026.products.map((item, idx) => (
+            <article class={`bento-card ${idx === 0 && wrapped2026.products.length % 2 === 1 ? 'span-full' : ''}`}>
+              <span class="pick-badge">{item.tag}</span>
+              <h3 class="mt-sm">
+                {item.link ? (
+                  <a href={item.link} target="_blank" rel="noreferrer">{item.name} ↗</a>
+                ) : (
+                  item.name
+                )}
+              </h3>
+              <p>{item.note}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. Places -->
+      <section id="places" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-num">05</span>
+          <div>
+            <p class="chapter-en">TOP PLACES</p>
+            <h2>去过的地方</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          {wrapped2026.places.map((place) => (
+            <article class={`place-card ${place.photo ? 'place-featured' : ''}`}>
+              {place.photo && (
+                <figure class="place-photo-wrap">
+                  <img src={place.photo} alt={place.photoCaption ?? place.name} class="place-photo" loading="lazy" />
+                  {place.photoCaption && <figcaption class="place-caption">{place.photoCaption}</figcaption>}
+                </figure>
+              )}
+              <div class="place-body">
+                <span class="place-region">{place.region}</span>
+                <h3>{place.name}</h3>
+                <p>{place.note}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 6. Food & Drinks -->
+      <section id="food" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-num">06</span>
+          <div>
+            <p class="chapter-en">FOOD &amp; DRINKS</p>
+            <h2>美食与小确幸</h2>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          {wrapped2026.foodAndDrinks.map((item) => (
+            <article class="bento-card">
+              <span class="place-region">{item.location}</span>
+              <h3 class="mt-sm">
+                {item.link ? (
+                  <a href={item.link} target="_blank" rel="noreferrer">{item.name} ↗</a>
+                ) : (
+                  item.name
+                )}
+              </h3>
+              <p>{item.note}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 7. Highlights -->
+      <section id="highlights" class="chapter">
+        <div class="chapter-header">
+          <span class="chapter-num">07</span>
+          <div>
+            <p class="chapter-en">YEAR IN MOMENTS</p>
+            <h2>高光碎片</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          {wrapped2026.highlights.map((h) => (
+            <article class="timeline-card">
+              <div class="timeline-head">
+                <span class="timeline-month">{h.month}</span>
+                {h.title && <span class="timeline-title">{h.title}</span>}
+                {h.metric && <span class="timeline-metric">{h.metric}</span>}
+              </div>
+              <p>{h.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer class="closing">
+        <p class="closing-note">{wrapped2026.closingNote}</p>
+        <div class="closing-actions">
+          <a href="/" class="closing-btn">回到 {siteConfig.title} 博客</a>
+          <a href="#top" class="closing-link" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+            回到顶部 ↑
+          </a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const navLinks = document.querySelectorAll('.chapter-pill');
+      const sections = document.querySelectorAll('section.chapter');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('data-chapter') === id);
+              });
+            }
+          }
+        },
+        { rootMargin: '-25% 0px -60% 0px' }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #fdf8f4;
+    --card: rgba(255, 255, 255, 0.88);
+    --card-solid: #ffffff;
+    --ink: #221d1a;
+    --ink-muted: #645a54;
+    --ink-soft: #968981;
+    --accent: #e06348;
+    --accent-soft: #fdebe6;
+    --accent-deep: #b8422b;
+    --border: rgba(180, 146, 130, 0.22);
+    --shadow: 0 12px 34px rgba(130, 72, 52, 0.07);
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.75;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .orb-1 {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    right: -100px;
+    background: radial-gradient(circle, #ffd5c6 0%, transparent 70%);
+  }
+
+  .orb-2 {
+    width: 380px;
+    height: 380px;
+    bottom: 8%;
+    left: -120px;
+    background: radial-gradient(circle, #ffe4cc 0%, transparent 70%);
+  }
+
+  .top-bar {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .back-pill {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border);
+    transition: all 0.16s ease;
+  }
+
+  .back-pill:hover {
+    color: var(--accent-deep);
+    border-color: var(--accent);
+  }
+
+  .draft-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px dashed rgba(224, 99, 72, 0.45);
+  }
+
+  /* Hero */
+  .hero {
+    max-width: 920px;
+    margin: 24px auto 28px;
+    padding: 0 24px;
+  }
+
+  .hero-card {
+    text-align: center;
+    padding: 48px 28px 44px;
+    border-radius: 32px;
+    background: linear-gradient(155deg, #fffaf7 0%, #fff0ea 55%, #fef6ee 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-charms {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .charm {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(130, 72, 52, 0.08);
+    font-size: 1.05rem;
+  }
+
+  .hero-avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 24px rgba(130, 72, 52, 0.14);
+  }
+
+  .hero-kicker {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent-deep);
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    margin: 8px 0 12px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    margin: 0 auto;
+    max-width: 520px;
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+  }
+
+  /* Sticky Chapter Nav */
+  .chapter-nav {
+    position: sticky;
+    top: 12px;
+    z-index: 40;
+    max-width: 920px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+  }
+
+  .chapter-nav-inner {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(130, 72, 52, 0.07);
+    scrollbar-width: none;
+  }
+
+  .chapter-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+    color: var(--ink-muted);
+    transition: all 0.18s ease;
+  }
+
+  .chapter-pill:hover {
+    color: var(--ink);
+    background: rgba(224, 99, 72, 0.08);
+  }
+
+  .chapter-pill.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Main */
+  .wrapped-main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 88px;
+  }
+
+  .chapter {
+    margin-bottom: 72px;
+    scroll-margin-top: 90px;
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .chapter-num {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--accent);
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .chapter-en {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+  }
+
+  .chapter-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    margin: 2px 0 0;
+    line-height: 1.25;
+  }
+
+  /* Word Card */
+  .word-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 36px 34px;
+    box-shadow: var(--shadow);
+  }
+
+  .word-display {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+    color: var(--accent-deep);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .word-sub {
+    margin: 0 0 22px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .word-body p {
+    margin: 0 0 14px;
+    font-size: 1.03rem;
+    color: var(--ink);
+  }
+
+  .word-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 26px;
+  }
+
+  .polaroid {
+    margin: 0;
+    padding: 10px 10px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  }
+
+  .polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .polaroid figcaption {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bento-card,
+  .pick-card,
+  .place-card,
+  .timeline-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 6px 22px rgba(130, 72, 52, 0.05);
+  }
+
+  .bento-card {
+    padding: 24px;
+  }
+
+  .span-full {
+    grid-column: 1 / -1;
+  }
+
+  .bento-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.85fr);
+    gap: 26px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, #fff4ef 100%);
+    padding: 28px;
+  }
+
+  .featured-media {
+    margin: 0;
+    background: #fff;
+    padding: 10px 10px 12px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 26px rgba(130, 72, 52, 0.1);
+  }
+
+  .featured-media img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 12px;
+    display: block;
+  }
+
+  .featured-media figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .stat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .stat-pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+  }
+
+  .bento-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .bento-icon {
+    font-size: 1.15rem;
+  }
+
+  .bento-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-deep);
+  }
+
+  .bento-card h3,
+  .pick-card h3,
+  .place-body h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+
+  .bento-card h3 a:hover,
+  .pick-card h3 a:hover {
+    color: var(--accent-deep);
+  }
+
+  .bento-card p,
+  .pick-card p,
+  .place-body p,
+  .timeline-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+
+  .mt-sm {
+    margin-top: 10px !important;
+  }
+
+  /* Picks */
+  .list-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pick-card {
+    padding: 22px 24px;
+  }
+
+  .pick-with-cover {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .pick-cover-wrap {
+    flex-shrink: 0;
+    width: 136px;
+    height: 136px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 20px rgba(130, 72, 52, 0.08);
+  }
+
+  .pick-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pick-body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .pick-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pick-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+  }
+
+  .pick-creator,
+  .place-region {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .pick-quote {
+    margin: 14px 0 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    background: #fff7f3;
+    border-radius: 0 14px 14px 0;
+    font-size: 0.93rem;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  /* Places */
+  .place-card {
+    overflow: hidden;
+  }
+
+  .place-featured {
+    grid-column: 1 / -1;
+  }
+
+  .place-photo-wrap {
+    margin: 0;
+    position: relative;
+  }
+
+  .place-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+
+  .place-caption {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    font-size: 0.78rem;
+    color: #fff;
+    background: rgba(28, 25, 23, 0.56);
+    backdrop-filter: blur(6px);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .place-body {
+    padding: 22px 24px;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .timeline-card {
+    padding: 20px 24px;
+  }
+
+  .timeline-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .timeline-month {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .timeline-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .timeline-metric {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--accent-deep);
+    font-weight: 500;
+  }
+
+  /* Closing */
+  .closing {
+    text-align: center;
+    padding: 44px 24px 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .closing-note {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    line-height: 1.8;
+    color: var(--ink);
+    max-width: 620px;
+    margin: 0 auto 28px;
+  }
+
+  .closing-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .closing-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.18s ease;
+  }
+
+  .closing-btn:hover {
+    background: var(--accent-deep);
+  }
+
+  .closing-link {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .closing-link:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 720px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bento-featured {
+      grid-template-columns: 1fr;
+      padding: 22px;
+    }
+
+    .featured-media {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .pick-with-cover {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pick-cover-wrap {
+      width: 120px;
+      height: 120px;
+    }
+
+    .timeline-metric {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-card {
+      padding: 34px 20px;
+      border-radius: 24px;
+    }
+
+    .word-card {
+      padding: 26px 22px;
+    }
+
+    .chapter-nav-inner {
+      border-radius: 18px;
+    }
+  }
+</style>
